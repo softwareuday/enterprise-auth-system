@@ -1,0 +1,29 @@
+server:
+  port: 9090
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/auth/**
+        - id: account-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/accounts/**
+        - id: transaction-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/transactions/**
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/banking
+          jwk-set-uri: http://localhost:8080/realms/banking/protocol/openid-connect/certs
+
+logging:
+  level:
+    org.springframework.security: DEBUG
